@@ -17,7 +17,7 @@ lista de la compra hecha.
 - **Generar menú:** semana variada según los gustos de casa; no repite platos de las 3 semanas anteriores
   ni posteriores, prioriza recetas más calóricas y económicas, máximo 1 pescado, mínimo 2 vegetarianas y
   2 de legumbre, recetas cortas entre semana. Todo se cambia en Ajustes.
-- **Recetario:** 144 recetas (española tradicional, mediterránea, italiana, asiática, tailandesa, india,
+- **Recetario:** 209 recetas (española tradicional, mediterránea, italiana, asiática, tailandesa, india,
   americana, mexicana, sudamericana y vegetariana) con pasos y tiempos, raciones ajustables, valores
   nutricionales y coste aproximado, y adaptaciones para olla exprés y air fryer. Sin lentejas, curry,
   setas, berenjena, alcachofa, coliflor, brócoli, coles de Bruselas ni cacahuete.

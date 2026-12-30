@@ -1,6 +1,6 @@
 import re, sys
 sys.path.insert(0,'.')
-import recetas_a, recetas_b, recetas_c
+import recetas_a, recetas_b, recetas_c, recetas_d
 from recetas_a import R
 UNIT_WORDS = ['g','kg','ml','l','diente','cda','cdta','lata','pizca','manojo','rama','hoja','hebra','loncha','rebanada','placa','lámina','oblea','cabeza','trozo','filete','barra','mazorca']
 def num(s):

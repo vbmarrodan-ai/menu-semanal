@@ -5,8 +5,8 @@
 ```
 index.html            App completa (HTML + CSS + JS sin compilar). Es la página web y también lo que va dentro del APK.
 recetas.json          Recetario generado (no editar a mano): recetas, secciones del súper, precios.
-data/recetas_[abc].py Recetas fuente, para 2 personas. Formato explicado al principio de recetas_a.py.
-data/extras.py        Precios aproximados (€/kg, €/l o €/ud) y adaptaciones de olla exprés (ox) y air fryer (af).
+data/recetas_[a-d].py Recetas fuente, para 2 personas. Formato explicado al principio de recetas_a.py.
+data/extras.py        Precios aproximados (Mercadona/Simply, Logroño) (€/kg, €/l o €/ud) y adaptaciones de olla exprés (ox) y air fryer (af).
 data/build.py         Valida y genera recetas.json (ingredientes vetados, secciones, precios, tiempos).
 app-www/              Fuentes Figtree y Young Serif (sin internet), y para iPhone: iconos, manifest y sw.js.
 android/              Proyecto Android: un WebView que carga assets/www con WebViewAssetLoader.
@@ -30,7 +30,7 @@ Entorno: Gradle 8.14.3 (`/opt/gradle-8.14.3`), Java 21, SDK de Android en `/opt/
 
 ## APK, versión y firma
 
-- Paquete `es.menusemanal.app`. Versión actual **1.0.3** (`versionCode 4`); subir ambos en
+- Paquete `es.menusemanal.app`. Versión actual **1.0.4** (`versionCode 5`); subir ambos en
   `android/app/build.gradle` en cada APK nuevo.
 - **Firma:** `/root/.android/menu-semanal-firma.keystore` (alias `menusemanal`, SHA-256
   `68:E6:32:7A:6A:2E:D3:40:51:B7:05:50:18:13:ED:A7:2C:F2:B1:5D:3C:26:B2:7F:1A:83:93:36:4E:57:AB:92`). La

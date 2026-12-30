@@ -1,4 +1,4 @@
-# Precios aproximados de supermercado en España (2026). (precio, por 'kg'|'l'|'ud', gramos por unidad opcional)
+# Precios aproximados de Mercadona y Simply en Logroño (La Rioja), 2026. (precio, por 'kg'|'l'|'ud', gramos por unidad opcional)
 P = {}
 def p(spec):
     for line in spec.strip().split('\n'):
@@ -6,31 +6,31 @@ def p(spec):
         parts = rest.split()
         P[name.strip()] = [float(parts[0]), parts[1]] + ([float(parts[2])] if len(parts) > 2 else [])
 p("""
-cebolla=0.30 ud 150
-cebolla morada=0.40 ud 150
+cebolla=0.22 ud 150
+cebolla morada=0.30 ud 150
 ajo=6 kg
 tomate=0.45 ud 180
 tomate pera=2.2 kg
 tomate maduro=2.2 kg
 tomate cherry=4 kg
-pimiento rojo=0.9 ud 220
-pimiento verde=0.5 ud 150
-zanahoria=0.15 ud 90
+pimiento rojo=0.70 ud 220
+pimiento verde=0.40 ud 150
+zanahoria=0.10 ud 90
 patata=0.25 ud 200
 patata grande=0.4 ud 350
-calabacín=0.7 ud 300
-puerro=0.6 ud
+calabacín=0.55 ud 300
+puerro=0.50 ud
 apio=0.25 ud
-espinacas frescas=6 kg
-lechuga=0.9 ud
-lechuga romana=1.0 ud
-pepino=0.5 ud
-limón=0.3 ud
-lima=0.4 ud
-naranja=0.35 ud
-calabaza=1.8 kg
-judías verdes=4 kg
-judías verdes planas=4 kg
+espinacas frescas=5.5 kg
+lechuga=0.80 ud
+lechuga romana=0.90 ud
+pepino=0.40 ud
+limón=0.25 ud
+lima=0.35 ud
+naranja=0.30 ud
+calabaza=1.5 kg
+judías verdes=3.5 kg
+judías verdes planas=3.5 kg
 perejil=0.8 ud 30
 cilantro=0.9 ud 30
 albahaca=1.5 ud 40
@@ -44,11 +44,11 @@ plátano macho=0.8 ud
 pera=0.4 ud
 aguacate=0.9 ud
 cebolleta=0.35 ud
-repollo=1.5 ud
+repollo=1.2 ud
 boniato=0.7 ud 300
-canónigos=12 kg
+canónigos=9 kg
 brotes de soja=8 kg
-jengibre=8 kg
+jengibre=6 kg
 hierba limón=0.6 ud
 espárragos trigueros=2.0 ud
 pimiento de Padrón=0.12 ud
@@ -58,143 +58,143 @@ ají amarillo=0.8 ud
 jalapeño=0.3 ud
 guindilla=0.1 ud
 morcillo de ternera=11 kg
-muslo de pollo=1.2 ud 250
+muslo de pollo=0.90 ud 250
 tocino=7 kg
-chorizo=1.3 ud 100
+chorizo=1.0 ud 100
 chorizo asturiano=1.5 ud 100
-morcilla=1.2 ud 150
+morcilla=1.0 ud 150
 morcilla asturiana=1.5 ud
 hueso de jamón=1.5 ud
-panceta=8 kg
-contramuslos de pollo=7 kg
-pollo troceado=5 kg
-carne picada mixta=7 kg
+panceta=7 kg
+contramuslos de pollo=7.5 kg
+pollo troceado=4 kg
+carne picada mixta=6.5 kg
 ternera para guisar=12 kg
-lomo de cerdo en filetes=8 kg
-lomo de cerdo=8 kg
-cuarto trasero de pollo=1.5 ud 350
-secreto ibérico=15 kg
-costilla de cerdo=7 kg
+lomo de cerdo en filetes=7 kg
+lomo de cerdo=6.5 kg
+cuarto trasero de pollo=1.05 ud 350
+secreto ibérico=13 kg
+costilla de cerdo=6 kg
 morcilla de cebolla=1.3 ud
-pechuga de pollo=8 kg 200
-carne picada de ternera=10 kg
+pechuga de pollo=7 kg 200
+carne picada de ternera=10.5 kg
 guanciale=18 kg
 hígado de pollo=5 kg
 ternera en tiras=14 kg
-panceta de cerdo=8 kg
-carne picada de cerdo=7 kg
-ternera picada=10 kg
-ternera en láminas finas=15 kg
+panceta de cerdo=7 kg
+carne picada de cerdo=6.5 kg
+ternera picada=10.5 kg
+ternera en láminas finas=14 kg
 pollo picado=8 kg
-muslos de pollo=4.5 kg
-costillar de cerdo=7 kg
-paletilla de cerdo=7 kg
+muslos de pollo=3.5 kg
+costillar de cerdo=6 kg
+paletilla de cerdo=6 kg
 bacon=10 kg
 solomillo de ternera=28 kg
 falda de ternera=10 kg
 ternera=15 kg
 chorizo criollo=1.0 ud 100
-merluza en lomos=14 kg
+merluza en lomos=11 kg
 lomo de salmón=3 ud 150
 salmón ahumado=30 kg
-gambas peladas=16 kg
+gambas peladas=12 kg
 anchoas=2.5 ud
 atún=1.2 ud
-jamón serrano=20 kg
-jamón york=10 kg
-queso=10 kg
-queso rallado=10 kg
-queso emmental rallado=11 kg
-queso feta=12 kg
-queso parmesano=22 kg
-queso pecorino=22 kg
-mozzarella rallada=9 kg
-mozzarella fresca=8 kg 125
-ricotta=9 kg
-queso cheddar=11 kg
-queso cheddar rallado=11 kg
-queso para fundir=9 kg
-queso fresco=7 kg
+jamón serrano=16 kg
+jamón york=9 kg
+queso=9 kg
+queso rallado=8.5 kg
+queso emmental rallado=9 kg
+queso feta=10 kg
+queso parmesano=16 kg
+queso pecorino=20 kg
+mozzarella rallada=7.5 kg
+mozzarella fresca=0.90 ud 125
+ricotta=8 kg
+queso cheddar=10 kg
+queso cheddar rallado=10 kg
+queso para fundir=8 kg
+queso fresco=5.5 kg
 quesito=0.15 ud
-huevo=0.25 ud 60
-yema huevo=0.25 ud
-leche=1.0 l
-leche entera=1.1 l
-mantequilla=10 kg
-nata para cocinar=4 l
-yogur griego=4 kg
-yogur natural=2.5 kg
-nata agria=6 kg
-pan=0.6 ud 250
+huevo=0.22 ud 60
+yema huevo=0.22 ud
+leche=0.95 l
+leche entera=1.0 l
+mantequilla=9.5 kg
+nata para cocinar=3.2 l
+yogur griego=3.5 kg
+yogur natural=1.8 kg
+nata agria=5 kg
+pan=0.55 ud 250
 pan del día anterior=3 kg
-pan de pita=0.35 ud
-pan de hamburguesa=0.35 ud
+pan de pita=0.30 ud
+pan de hamburguesa=0.30 ud
 pan de molde=2.5 kg
 pan naan=0.8 ud
 pan de hogaza=4 kg
 tostada de maíz=0.15 ud
 tortilla de maíz=0.15 ud
-tortilla de trigo=0.25 ud
-tortilla de trigo grande=0.35 ud
+tortilla de trigo=0.17 ud
+tortilla de trigo grande=0.30 ud
 totopos de maíz=8 kg
-garbanzos secos=2.5 kg
-fabes=9 kg
+garbanzos secos=2.2 kg
+fabes=8 kg
 garbanzos cocidos=2.5 kg
 alubias blancas cocidas=2.5 kg
 fideos finos=1.8 kg
-arroz redondo=1.8 kg
-arroz bomba=5 kg
-arroz basmati=3.5 kg
-arroz largo=1.6 kg
-arroz arborio=4 kg
-arroz jazmín=3.5 kg
+arroz redondo=1.5 kg
+arroz bomba=4 kg
+arroz basmati=3 kg
+arroz largo=1.4 kg
+arroz arborio=3.5 kg
+arroz jazmín=3 kg
 arroz jazmín cocido=1.5 kg
 arroz largo cocido=1.0 kg
 arroz glutinoso tostado=4 kg
-macarrones=1.5 kg
-espaguetis=1.5 kg
-lasaña=4 kg
+macarrones=1.3 kg
+espaguetis=1.3 kg
+lasaña=3.5 kg
 trofie o espirales=2.5 kg
 bucatini=3 kg
-ñoquis de patata=4 kg
-pasta pequeña=1.6 kg
+ñoquis de patata=3.5 kg
+pasta pequeña=1.4 kg
 canelones=5 kg
-pasta corta=1.5 kg
-tallarines=2 kg
+pasta corta=1.3 kg
+tallarines=1.8 kg
 fideos yakisoba=6 kg
 fideos ramen=6 kg
 fideos de arroz=5 kg
 fideos de huevo=4 kg
-cuscús=2.5 kg
-quinoa=7 kg
+cuscús=2 kg
+quinoa=6 kg
 alubias rojas cocidas=2.5 kg
 frijoles negros cocidos=3 kg
 harina de maíz precocida=3 kg
 harina de garbanzo=4 kg
-harina de fuerza=1.5 kg
-tomate triturado=1.6 kg
-tomate frito=2.5 kg
+harina de fuerza=1.2 kg
+tomate triturado=1.3 kg
+tomate frito=2.2 kg
 aceitunas sin hueso=6 kg
 aceitunas negras=6 kg
 aceitunas verdes=5 kg
 pimiento asado=1.0 ud
-mayonesa=5 kg
+mayonesa=3.5 kg
 piña en almíbar=3 kg
-kétchup=3.5 kg
-mostaza=4 kg
+kétchup=2.5 kg
+mostaza=3.5 kg
 salsa barbacoa=5 kg
 salsa César=7 kg
 maíz dulce=4 kg
 tahini=12 kg
 pasta de tamarindo=10 kg
-leche de coco=4 l
-caldo de verduras=1.2 l
-caldo de pollo=1.2 l
-caldo de carne=1.2 l
+leche de coco=3.5 l
+caldo de verduras=1.1 l
+caldo de pollo=1.1 l
+caldo de carne=1.1 l
 caldo de pescado=2 l
-caldo de cocido=1.2 l
+caldo de cocido=1.1 l
 caldo dashi=3 l
-salsa de soja=5 l
+salsa de soja=4.5 l
 salsa de ostras=10 kg
 salsa de pescado=10 l
 salsa yakisoba=10 kg
@@ -213,27 +213,39 @@ salsa pico de gallo=1.5 ud
 salsa de yogur o chutney de mango=2 ud
 pepinillo=0.15 ud
 miel=8 kg
-vino blanco=3 l
-vino tinto=3 l
+vino blanco=2 l
+vino tinto=2 l
 chile guajillo=0.3 ud
 achiote=15 kg
 zumo de piña=1.5 l
 ñora=0.3 ud
-almendras crudas=12 kg
-piñones=45 kg
-anacardos=14 kg
-nueces=10 kg
+almendras crudas=11 kg
+piñones=40 kg
+anacardos=13 kg
+nueces=9 kg
 sésamo=8 kg
-guisantes congelados=2.5 kg
-guisantes=2.5 kg
-masa quebrada=1.3 ud
-pasta filo=8 kg
+guisantes congelados=2.2 kg
+guisantes=2.2 kg
+masa quebrada=1.2 ud
+pasta filo=7 kg
 gyoza=10 kg
 empanadilla grande=10 kg
-panko=6 kg
-pan rallado=2 kg
-tofu firme=8 kg
+panko=5 kg
+pan rallado=1.5 kg
+tofu firme=6 kg
 levadura seca=20 kg
+magro de cerdo=7 kg
+chuletas de cerdo=0.90 ud 180
+solomillo de cerdo=3.75 ud 500
+alitas de pollo=4 kg
+salchichas frescas=0.30 ud 60
+carrillada de cerdo=10 kg
+halloumi=13 kg
+judiones cocidos=6.5 kg
+fideos de batata=8 kg
+tortellini de carne=6.4 kg
+masa de empanada=1.3 ud 300
+ciruelas pasas=7 kg
 """)
 
 # Adaptaciones: (aparato, minutos totales, cómo)
@@ -290,3 +302,35 @@ t('pimientos-rellenos','af',45,'Cocina los pimientos rellenos a 180 °C 20 min (
 t('calabacin-relleno','af',35,'Barquitas con aceite a 180 °C 8 min; rellena, cubre de queso y 8 min más.')
 t('crema-calabaza','af',35,'Asa calabaza, cebolla y zanahoria en la air fryer a 200 °C 18 min en lugar del horno.')
 t('hamburguesa-alubias','af',30,'Pulveriza con aceite y cocina a 190 °C 12 min, girando con cuidado a mitad.')
+
+# Ampliación del recetario
+t('caldo-gallego','ox',30,'Cuece el hueso, la panceta y el chorizo con el agua 10 min a presión. Abre, añade patata y repollo y 4 min más a presión; después las alubias, 3 min sin tapa.')
+t('carrillada','ox',55,'Tras dorar la carne y hacer el sofrito con el vino, cubre con el caldo justo y cocina 35 min a presión. Deja bajar la presión sola.')
+t('magro-tomate','ox',30,'Dora la carne, haz el sofrito con el tomate en la olla y cocina 12 min a presión.')
+t('ropa-vieja','ox',35,'Cuece la ternera y el pollo cubiertos de agua con sal 15 min a presión y desmenúzalos.')
+t('ropa-vieja','af',60,'Fríe las patatas en dados en la air fryer a 200 °C 18 min con 1 cda de aceite, agitando a mitad.')
+t('olla-gitana','ox',25,'Con el sofrito hecho, añade caldo, patata, judías, calabaza, pera y azafrán y cocina 4 min a presión. Abre y añade garbanzos y majado, 3 min sin tapa.')
+t('chilindron','ox',35,'Dora el pollo, haz el sofrito con jamón y vino, añade el tomate y cocina 10 min a presión.')
+t('pincho-moruno','af',35,'Haz las brochetas en la air fryer a 200 °C 10-12 min, girándolas a mitad. Las patatas y pimientos, antes, 18 min a 200 °C.')
+t('chuletas-mojo','ox',25,'Cuece las patatas con poca agua y mucha sal 6 min a presión. Escurre y arrúgalas en el cazo al fuego.')
+t('tajin','ox',35,'Tras dorar el pollo y pochar la cebolla con las especias, añade el caldo y cocina 10 min a presión. Abre, añade ciruelas y miel y reduce 5 min.')
+t('shawarma','af',40,'Haz los contramuslos marinados en la air fryer a 200 °C 14 min, girándolos a mitad. Las patatas, antes, 18 min.')
+t('cacciatora','ox',35,'Dora el pollo, haz el sofrito con el vino y el tomate y cocina 12 min a presión.')
+t('pollo-limon-chino','af',35,'Pulveriza el pollo rebozado con aceite y hazlo en la air fryer a 200 °C 12 min, agitando a mitad.')
+t('pollo-coreano','af',40,'Pulveriza el pollo rebozado con aceite y hazlo en la air fryer a 200 °C 16 min, agitando dos veces.')
+t('char-siu','af',45,'Asa las tiras de lomo marinadas en la air fryer a 190 °C 18 min, pincelando y girando a mitad.')
+t('khao-man-gai','ox',35,'Cuece el pollo con el agua, el jengibre, el ajo y sal 10 min a presión.')
+t('chicken-65','af',38,'Pulveriza el pollo con aceite y hazlo en la air fryer a 200 °C 15 min, agitando a mitad.')
+t('seekh-kebab','af',33,'Haz los kebabs en la air fryer a 200 °C 10 min, girándolos a mitad.')
+t('meatloaf','af',45,'Haz el pastel de carne en la air fryer a 180 °C 30 min, en un molde que quepa en la cesta.')
+t('alitas','af',35,'Haz las alitas en la air fryer a 200 °C 22 min, agitando a mitad. Las patatas, en otra tanda, 18 min.')
+t('sopa-patata-bacon','ox',22,'Tras dorar el bacon y pochar la cebolla, añade patatas y caldo y cocina 6 min a presión.')
+t('pollo-bbq','af',40,'Haz los muslos en la air fryer a 190 °C 22 min, pincela con barbacoa y 5 min más.')
+t('carnitas','ox',65,'Cocina la carne con el zumo, las especias y agua justa 40 min a presión. Abre y deja evaporar el líquido para dorarla.')
+t('flautas','af',35,'Pinta las flautas con aceite y hazlas en la air fryer a 200 °C 10 min, girándolas a mitad.')
+t('molletes','af',18,'Gratina los molletes en la air fryer a 200 °C 5-6 min.')
+t('pollo-brasa','af',55,'Asa el pollo marinado en la air fryer a 190 °C 30 min, con la piel hacia arriba los últimos 10. Las patatas, después, 18 min a 200 °C.')
+t('chivito','af',28,'Haz las patatas en bastones en la air fryer a 200 °C 18 min con 1 cda de aceite.')
+t('arroz-pollo-peruano','ox',35,'Dora el pollo y haz el sofrito de cilantro en la olla. Añade arroz, verduras y 400 ml de caldo y cocina 6 min a presión; reposa 5 min.')
+t('empanadillas-espinacas','af',30,'Hazlas en la air fryer a 190 °C 10 min, pintadas con huevo.')
+t('gratin-patata','ox',35,'Cuece las rodajas de patata en la nata con la leche 3 min a presión. Pásalas a una fuente, cubre con queso y gratina 10 min.')
