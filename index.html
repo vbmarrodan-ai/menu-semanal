@@ -26,7 +26,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .wrap{max-width:1320px;margin:0 auto;padding-inline:max(16px,3vw)}
 /* cabecera */
 .top{background:var(--red);color:#fff}
+.top{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .top .wrap{display:flex;align-items:center;gap:14px;padding-block:14px;flex-wrap:wrap}
+main{padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
 .brand svg{width:56px;height:56px;background:#fff;border-radius:16px;padding:3px;flex:none}
 .brand h1{font-size:clamp(26px,3.4vw,36px)}
@@ -194,11 +196,11 @@ h4{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:700}
 .form{display:grid;gap:10px}
 .form .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .form label{display:grid;gap:4px;font-size:14px;font-weight:600}
-.timer{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:none;align-items:center;gap:12px;z-index:50;font-weight:700;box-shadow:0 8px 30px rgb(0 0 0/.3)}
+.timer{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:none;align-items:center;gap:12px;z-index:50;font-weight:700;box-shadow:0 8px 30px rgb(0 0 0/.3)}
 .timer.show{display:flex}
 .timer.end{background:var(--red);color:#fff}
 .timer button{border:0;background:rgb(127 127 127/.25);color:inherit;width:36px;height:36px;border-radius:50%}
-.toast{position:fixed;left:50%;bottom:76px;max-width:calc(100vw - 32px);text-align:center;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:60;font-weight:600;display:none}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);text-align:center;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:60;font-weight:600;display:none}
 .toast.show{display:block}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -356,7 +358,10 @@ function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 let db=null;const ready={w:false,r:false,p:false};const dirty=new Set();let wq=Promise.resolve();
 // Escrituras enviadas a la nube que aún no han vuelto confirmadas: mientras tanto manda lo que hay en este dispositivo.
 const pend={};let wfail=false;const busy=key=>wfail||dirty.has(key)||pend[key]>0;
-function setSync(t){$('#sync').textContent=window.Android&&!db?'Guardado en este móvil':t}
+function setSync(t){$('#sync').textContent=(window.Android||window.MENU_PWA)&&!db?'Guardado en este móvil':t}
+// Compartir con el menú del sistema: APK (puente Android) o app instalada en el iPhone (Web Share).
+const canShare=()=>!!(window.Android?.share||(window.MENU_PWA&&navigator.share));
+function shareText(t){if(window.Android?.share){Android.share(t);return}navigator.share({text:t}).catch(()=>{})}
 function persist(kind,id){saveLocal();if(db&&ready[kind])write(kind,id);else dirty.add(kind+'|'+id)}
 function pathOf(kind,id){return (kind==='w'?'semanas/':kind==='r'?'recetas/':'ajustes/')+id}
 function objOf(kind,id){return kind==='w'?S.weeks[id]:kind==='r'?S.custom[id]:S.prefs}
@@ -787,7 +792,7 @@ $('#shop').addEventListener('change',e=>{const c=e.target.closest('input[data-k]
 $('#shop').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;e.preventDefault();const k=wkKey();changeWeek(k,W=>{W.extra.splice(+b.dataset.x,1)})});
 $('#xform').addEventListener('submit',e=>{e.preventDefault();const v=$('#xin').value.trim();if(!v)return;const k=wkKey();changeWeek(k,W=>{W.extra=W.extra||[];if(!W.extra.includes(v))W.extra.push(v)});$('#xin').value='';$('#xin').focus()});
 $('#uncheck').addEventListener('click',()=>{const k=wkKey();changeWeek(k,W=>{W.chk={}})});
-$('#copy').addEventListener('click',async()=>{const t=shopText();if(window.Android?.share){Android.share(t);return}try{await navigator.clipboard.writeText(t);toast('Lista copiada. Pégala en WhatsApp, Notas…')}catch(e){openDlg(`${head('Copia la lista')}<div class="db"><textarea id="ctx" style="min-height:50vh">${esc(t)}</textarea></div>`);$('#ctx').select()}});
+$('#copy').addEventListener('click',async()=>{const t=shopText();if(canShare()){shareText(t);return}try{await navigator.clipboard.writeText(t);toast('Lista copiada. Pégala en WhatsApp, Notas…')}catch(e){openDlg(`${head('Copia la lista')}<div class="db"><textarea id="ctx" style="min-height:50vh">${esc(t)}</textarea></div>`);$('#ctx').select()}});
 $('#set').addEventListener('change',e=>{const el=e.target.closest('[data-p]');if(!el)return;const P=S.prefs;P[el.dataset.p]=el.type==='checkbox'?el.checked:Math.max(+el.min||0,Math.min(+el.max||999,+el.value||0));persist('p','main')});
 $('#set').addEventListener('click',async e=>{
  const kb=e.target.closest('[data-k]');if(kb&&kb.closest('#kseg')){S.prefs.kcal=kb.dataset.k;persist('p','main');renderSettings();return}
@@ -839,7 +844,8 @@ addEventListener('claude:export',e=>{if(!DATA)return;if(ui.view==='recetas')e.de
 
 /* ---------- arranque ---------- */
 async function start(data){
- if(window.Android){$('#copy').lastChild.textContent='Compartir lista';setSync('')}
+ if(canShare())$('#copy').lastChild.textContent='Compartir lista';
+ if(window.Android||window.MENU_PWA)setSync('');
  data=data||{};if(data.view)ui.view=data.view;ui.off=Number.isFinite(data.off)?data.off:(new Date().getDay()===0?1:0);
  loadLocal();
  const opts=CUIS.map(c=>`<option>${c}</option>`).join('');$('#fc').insertAdjacentHTML('beforeend',opts);$('#dc').insertAdjacentHTML('beforeend',opts);

@@ -8,10 +8,11 @@ recetas.json          Recetario generado (no editar a mano): recetas, secciones 
 data/recetas_[abc].py Recetas fuente, para 2 personas. Formato explicado al principio de recetas_a.py.
 data/extras.py        Precios aproximados (€/kg, €/l o €/ud) y adaptaciones de olla exprés (ox) y air fryer (af).
 data/build.py         Valida y genera recetas.json (ingredientes vetados, secciones, precios, tiempos).
-app-www/              Fuentes Figtree y Young Serif para el APK (sin internet).
+app-www/              Fuentes Figtree y Young Serif (sin internet), y para iPhone: iconos, manifest y sw.js.
 android/              Proyecto Android: un WebView que carga assets/www con WebViewAssetLoader.
 tool/preparar_www.sh  Copia index.html, recetas.json y fuentes a android/app/src/main/assets/www.
-tool/iconos.js        Genera los iconos de Android a partir del logo SVG de index.html (Playwright).
+tool/preparar_pwa.sh  Monta la app de iPhone en pwa-dist/ (la publica .github/workflows/pages.yml).
+tool/iconos.js        Genera los iconos de Android y de iPhone a partir del logo SVG de index.html (Playwright).
 ```
 
 ## Comandos
@@ -38,6 +39,17 @@ Entorno: Gradle 8.14.3 (`/opt/gradle-8.14.3`), Java 21, SDK de Android en `/opt/
   con otra firma el APK no se instala encima (habría que desinstalar y se perderían los datos).
 - El puente `window.Android` (MainActivity.java) da `share(texto)` y `copy(texto)`; la página define
   `window.appBack()` para el botón atrás.
+
+## iPhone (web app de pantalla de inicio)
+
+- `tool/preparar_pwa.sh` copia la app con fuentes locales, metas de Apple (`viewport-fit=cover`, barra
+  translúcida), `manifest.webmanifest`, `icon-180.png` y un service worker (`sw.js`, caché por versión:
+  abre sin internet y se actualiza en segundo plano). Define `window.MENU_PWA` (compartir con
+  `navigator.share`, texto «Guardado en este móvil»).
+- GitHub Actions la publica en GitHub Pages en cada push a `main` (Ajustes del repo › Pages › Source:
+  GitHub Actions). Con repo privado, Pages necesita GitHub Pro; si no, hay que hacer el repo público.
+- En el iPhone: abrir la dirección de Pages en Safari › Compartir › «Añadir a pantalla de inicio». Los datos
+  se guardan en el iPhone (`localStorage`), sin sincronizar; para pasarlos, Ajustes › Copia de seguridad.
 
 ## Web (claude.ai)
 

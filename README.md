@@ -5,7 +5,9 @@ lista de la compra hecha.
 
 - **Web:** página de claude.ai (se sincroniza entre quienes tienen acceso e incluye «Inventar receta con Claude»).
 - **Android:** APK instalado directamente (misma app, funciona sin internet, datos guardados en el móvil).
-- Mismo código para los dos: `index.html` + `recetas.json`.
+- **iPhone:** web app de pantalla de inicio publicada en GitHub Pages (Safari › Compartir › «Añadir a
+  pantalla de inicio»); funciona sin internet y guarda los datos en el iPhone.
+- Mismo código para todos: `index.html` + `recetas.json`.
 
 ## Qué hace
 

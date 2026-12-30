@@ -17,6 +17,10 @@ for(const [d,f] of Object.entries(dens)){
  await p.setContent(`<body style="margin:0;background:transparent"><div style="width:${lg}px;height:${lg}px;border-radius:22%;background:#d83a26;display:grid;place-items:center"><div style="width:78%;height:78%">${svg}</div></div></body>`);
  await p.screenshot({path:res+`mipmap-${d}/ic_launcher.png`,omitBackground:true});
 }
+// iconos de la app de iPhone (y web instalable): cuadrado rojo a sangre, iOS redondea las esquinas
+for(const n of [180,192,512]){await p.setViewportSize({width:n,height:n});
+ await p.setContent(`<body style="margin:0"><div style="width:${n}px;height:${n}px;background:#d83a26;display:grid;place-items:center"><div style="width:66%;height:66%">${svg}</div></div></body>`);
+ await p.screenshot({path:__dirname+`/../app-www/icon-${n}.png`});}
 await p.setViewportSize({width:512,height:512});
 await p.setContent(`<body style="margin:0"><div style="width:512px;height:512px;background:#d83a26;display:grid;place-items:center"><div style="width:70%;height:70%">${svg}</div></div></body>`);
 await p.screenshot({path:__dirname+'/../icono-512.png'});
