@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+
+def keyProps = new Properties()
+def keyFile = rootProject.file('key.properties')
+if (keyFile.exists()) keyProps.load(new FileInputStream(keyFile))
+
+android {
+    namespace 'es.menusemanal.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'es.menusemanal.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName '1.0.3'
+    }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
